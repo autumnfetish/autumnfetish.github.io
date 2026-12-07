@@ -1514,6 +1514,128 @@
     #page-photos .hero-stage{transition:none;}
   }
 </style>
+<style>
+  /* ============================================================
+     CENTER EVERYTHING PASS — headings AND body text centered
+     on all 14 pages, per the owner's explicit choice.
+     Blocks, cards and panels sit centered in the layout;
+     lists keep tidy inside markers; wrapped photos become
+     centered insets (no floats); tables read down the middle.
+     The Photos page's three acts are already centered
+     compositions and are left structurally intact.
+     Nothing sticky — everything still flows in-page.
+     ============================================================ */
+  body,main,section.page,footer.site,footer .inner{text-align:center;}
+  h1,h2,h3,.h3look,p,li,.lede,.small,.script,.dirty-line,.note p,.warn p,
+  .card p,.def p,.tier p,.vidcard p,.extitem p,.faq details p,.faq summary,
+  .ec-head,.ec-sub,.ec-kicker,.act-head p,.disclaimer p,.sharebar p,
+  .svc-band,.rate-menu-title,.letterhead,.pullquote,.menunote,.book-line,
+  .timeline .tstep p,.timeline .tstep h3,.chapter p,.story p{text-align:center;}
+  .lede,.menunote,.chapter,.faq details p,.timeline .tstep p{margin-left:auto;margin-right:auto;}
+  .story{margin-left:auto;margin-right:auto;}
+  #page-etiquette,#page-terms{margin-left:auto;margin-right:auto;}
+  section.page > p,section.page > .lede{margin-left:auto;margin-right:auto;}
+  .lede{max-width:64ch;}
+
+  /* Headings: centered, with the side rule on ruleheads removed */
+  .rulehead{justify-content:center;}
+  .rulehead::after{display:none;}
+  #page-terms h3,#page-terms .h3look{border-left:none;padding-left:0;}
+  #page-etiquette h2{border-bottom:3px double var(--gold-dim);}
+
+  /* Hero & eye-catchers: single centered column */
+  .hero{grid-template-columns:1fr !important;justify-items:center;}
+  .hero > div{max-width:76ch;margin:0 auto;}
+  .hero p[style*="display:flex"],p[style*="display:flex"]{justify-content:center !important;}
+  .ec-photo{grid-template-columns:1fr;}
+  .ec-photo .vig{max-width:560px;width:100%;margin:0 auto !important;min-height:0;aspect-ratio:4/3;}
+  .ec-copy{align-items:center;text-align:center;}
+  .ec-copy .ec-sub{margin:0 auto;}
+  .ec-live .ec-sub,.ec-type .ec-sub{margin:0 auto;}
+
+  /* Cards, panels, badges, narrator: centered content */
+  .card,.def,.tier,.vidcard,.extitem,.note,.extwarn,.text-cta,.why-first,
+  .slut-closer,.sharebar,.disclaimer,.act-head{text-align:center;}
+  .badgerow,.sharelinks,.footnav,.aznav{justify-content:center;}
+  .narrator-bar{justify-content:center;}
+  .text-cta{justify-content:center;}
+  .text-cta p{flex:1 1 100%;text-align:center;}
+  .tier ul.tight{margin-left:auto;margin-right:auto;}
+  .act-head{border-left:1px solid var(--line-soft);border-top:3px solid var(--neon-pink);}
+  .act-cyan{border-top-color:#a78bfa;}
+  .act-magenta{border-top-color:#7c3aed;}
+  .act-orange{border-top-color:#d8dce6;}
+  .act-head p{margin:0 auto;}
+
+  /* Lists: centered text, markers inside so they stay tidy */
+  ul.tight,ol.tight{padding-left:0;list-style-position:inside;text-align:center;}
+  ul.tight li,ol.tight li{text-align:center;}
+  #page-etiquette ul.tight{padding:6px 0;}
+  .faq details p{margin-left:auto;margin-right:auto;}
+
+  /* Wrapped photos: centered insets in the flow, never floated */
+  .wrap-photo,.wrap-photo.fl,.wrap-photo.fr{
+    float:none !important;display:block;clear:both;
+    margin:22px auto !important;width:min(300px,78%);}
+  .dropcap::first-letter{float:none;padding:0;}
+  .twocol{columns:1;max-width:72ch;margin:0 auto;}
+  #page-home .grid.c3{column-rule:none;}
+  #page-home .grid.c3 .card{text-align:center;}
+
+  /* Dictionary / chapter rows: centered, stacked headings */
+  #page-fetishes .defs,#page-bdsm .defs{margin-left:auto;margin-right:auto;}
+  #page-fetishes .def,#page-bdsm .def{text-align:center;}
+  #page-fetishes .def h3,#page-bdsm .def h3{display:block;}
+  #page-fetishes .def .n{display:block;margin:0 0 4px;}
+  #page-fetishes .def p,#page-bdsm .def p{margin-left:auto;margin-right:auto;}
+  #page-worn .grid.c3 .card{text-align:center;}
+  #page-worn .grid.c3 .card p{text-align:center;max-width:60ch;margin-left:auto;margin-right:auto;}
+  #page-worn .grid.c3 .card h3{white-space:normal;}
+
+  /* Screening timeline & steps: centered column, badge on top */
+  .timeline{border-left:none;padding-left:0;margin:10px auto;text-align:center;max-width:760px;}
+  .timeline .tstep{padding:6px 0 26px;text-align:center;}
+  .timeline .tstep::before{position:static;margin:0 auto 10px;}
+  #page-screening .grid.c3{border-left:none;padding-left:0;margin-left:0;}
+  #page-screening .grid.c3 .card{text-align:center;padding:4px 0 24px;}
+  #page-screening .grid.c3 .card .num{position:static;margin:0 auto 8px;}
+
+  /* Tables: captions, headers, cells and prices down the middle */
+  .ratetable{margin-left:auto;margin-right:auto;}
+  .ratetable caption{text-align:center;}
+  .ratetable th,.ratetable td{text-align:center;}
+  .ratetable td.price,.ratetable th.price{text-align:center;}
+  .tiertable th,.tiertable td{text-align:center;}
+  #page-rates .rate-menu-title{text-align:center;}
+
+  /* Photos page: keep the three acts centered and coherent */
+  .hero-bar{justify-content:center;}
+  .hero-dots{justify-content:center;}
+  .vig figcaption{text-align:center;}
+  #page-photos .small{margin-left:auto;margin-right:auto;max-width:72ch;}
+
+  /* Footer */
+  footer.site,footer .inner,footer p{text-align:center;}
+  footer .disclaimer p{text-align:center;}
+  .eoa-banner{text-align:center;}
+
+  /* ---------- Discord ---------- */
+  .discord-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    background:#5865F2;color:#fff;text-decoration:none;font-family:"Jost",sans-serif;font-weight:600;
+    font-size:1rem;line-height:1.25;padding:13px 26px;border-radius:999px;border:1px solid #8891f7;
+    box-shadow:0 0 18px rgba(88,101,242,.5),0 10px 24px rgba(0,0,0,.5);min-height:3rem;text-align:center;}
+  .discord-btn:hover{background:#6a76ff;color:#fff;border-color:#c3c8ff;}
+  .discord-btn:focus-visible{outline:3px solid #c3c8ff;outline-offset:3px;}
+  .discord-block{margin:26px auto 4px;padding:22px 20px;border:1px solid rgba(88,101,242,.55);border-radius:12px;
+    background:linear-gradient(180deg,rgba(88,101,242,.14),rgba(88,101,242,.05)),var(--panel);text-align:center;}
+  .discord-block .discord-head{font-family:"Great Vibes","Pinyon Script",cursive;font-weight:400;
+    font-size:2rem;line-height:1.2;margin:0 0 4px;color:#eef1f7;
+    text-shadow:2px 2px 0 #000,0 0 14px rgba(88,101,242,.6);}
+  .discord-block p{color:var(--muted);margin:0 auto 14px;max-width:56ch;text-align:center;}
+  .partner-label{font-family:"Marcellus",serif;letter-spacing:.24em;text-transform:uppercase;
+    font-size:.85rem;color:var(--neon-gold,#e9ecf3);text-align:center;margin:30px 0 4px;
+    text-shadow:1px 1px 0 #000,0 0 10px rgba(168,85,247,.45);}
+</style>
 </head>
 <body class="gated">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -2461,6 +2583,7 @@
     <li>Your custom content is made for you. Do not redistribute, resell or post it anywhere — leaks end all future orders.</li>
   </ul>
   <div class="note"><p><strong>Everything is on her terms:</strong> Autumn declines any script that crosses her boundaries or this site&rsquo;s rules, and no content order includes any in-person service. Want it live instead? See the <a href="#cam" data-nav="cam">Live Cam &amp; Phone page</a>.</p></div>
+  <p style="text-align:center;margin:20px 0 4px;">Autumn is on Discord too — come find her there between orders and sessions.<br /><a class="discord-btn" href="https://discord.gg/vwFCbmfGP" target="_blank" rel="noopener noreferrer" style="margin-top:10px;">Join Autumn on Discord</a></p>
   <p class="book-line">📱 Ready when you are — text Autumn to book: <a href="sms:+18166019883">+1 816-601-9883</a></p>
   <div class="slut-closer"><p class="kicker">Generic is for other girls.</p><p>Order it custom, order it specific, order it filthy — delivered discreetly, performed shamelessly, and made for your eyes and your name only.</p><a class="btn" href="#photos" data-nav="photos">View the Gallery</a> <a class="text-btn small" href="sms:+18166019883">💬 Send Autumn a Text: +1 816-601-9883</a></div>
 </section>
@@ -3012,7 +3135,13 @@
         <a href="mailto:?subject=Autumn%20Fetish%20%E2%80%94%20Independent%20Companion&amp;body=Take%20a%20look%20at%20Autumn%20Fetish%20%E2%80%94%20rates%2C%20screening%2C%20fetish%2C%20light%20BDSM%2C%20Kama%20Sutra%2C%20photos%2C%20live%20cam%20and%20phone%20sessions.%20Adults%2018%2B%20only.">✉️ Share by Email</a>
       </div>
     </div>
-    <div class="eoa-banner" style="text-align:center;margin:26px auto 6px;">
+    <div class="discord-block">
+      <p class="discord-head">Join Autumn on Discord</p>
+      <p>Autumn is on Discord too — join her server to keep up with her there.</p>
+      <a class="discord-btn" href="https://discord.gg/vwFCbmfGP" target="_blank" rel="noopener noreferrer">Join Autumn on Discord</a>
+    </div>
+    <p class="partner-label">Partnering Website</p>
+    <div class="eoa-banner" style="text-align:center;margin:10px auto 6px;">
 <a href="https://www.eoaelite.com" title="EOA Elite - Verified Real, Certified Services, Reputation And Standards, Above The Rest, The EOA Way!" target="_blank" rel="noopener noreferrer">
   <img src="https://www.eoaelite.com/static/assets/eoa-motto-banner.jpg" alt="EOA Elite Escorts of America - Verified Real, Certified Services, Reputation And Standards, Above The Rest, The EOA Way!" width="800" height="452" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:8px;" />
 </a>

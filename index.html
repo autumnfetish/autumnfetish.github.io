@@ -1636,6 +1636,100 @@
     font-size:.85rem;color:var(--neon-gold,#e9ecf3);text-align:center;margin:30px 0 4px;
     text-shadow:1px 1px 0 #000,0 0 10px rgba(168,85,247,.45);}
 </style>
+<style>
+  /* ============================================================
+     PHOTOS PAGE — VINTAGE FILM & POLAROID WALL (final)
+     A photographer's darkroom wall: all 9 photos as cream-
+     bordered polaroid prints — wider bottom border, handwritten
+     cursive captions, generic KC — 2026 date stamps — pinned,
+     taped and clipped to strings at playful angles. String One
+     sits inside a featured film strip with sprocket holes.
+     Sepia-warm grade on hover/focus, fine film grain and the
+     signature vignette + backdrop shadow inside every frame.
+     Pure CSS craft — no new assets. New prints slot into the
+     same .pol-row strings as more photos arrive: the builder
+     appends one .polaroid per photo, in order.
+     ============================================================ */
+  /* Featured film strip (String One) */
+  #page-photos .vf-featured{background:linear-gradient(180deg,#0d0918,#07040c);
+    border:1px solid rgba(167,139,250,.45);border-radius:6px;overflow:hidden;
+    box-shadow:inset 0 0 60px rgba(0,0,0,.75),0 24px 48px rgba(0,0,0,.5);}
+  #page-photos .vf-sprockets{height:18px;background-color:#030207;
+    background-image:radial-gradient(circle at 15px 50%,rgba(236,232,221,.92) 4.2px,rgba(236,232,221,0) 5.4px);
+    background-size:30px 18px;opacity:.9;}
+  #page-photos .vf-line-wrap{position:relative;padding:4px 0 2px;}
+
+  /* The strings */
+  #page-photos .pol-row{position:relative;display:flex;flex-wrap:wrap;justify-content:center;
+    align-items:flex-start;gap:42px 30px;padding:38px 18px 14px;}
+  #page-photos .pol-row::before{content:"";position:absolute;left:2%;right:2%;top:13px;height:2px;
+    background:linear-gradient(90deg,transparent,rgba(210,215,228,.55) 12%,rgba(167,139,250,.7) 50%,rgba(210,215,228,.55) 88%,transparent);
+    box-shadow:0 1px 6px rgba(0,0,0,.85);transform:rotate(-.35deg);}
+  #page-photos #polRow2::before{transform:rotate(.3deg);}
+  #page-photos #polRow3::before{transform:rotate(-.25deg);}
+
+  /* One polaroid print */
+  #page-photos .polaroid{position:relative;margin:0;flex:0 1 302px;width:100%;max-width:320px;
+    background:linear-gradient(180deg,#fffdf6,#f3ecda);padding:13px 13px 0;border-radius:5px;
+    cursor:zoom-in;text-align:center;
+    box-shadow:0 26px 46px rgba(0,0,0,.78),0 10px 22px rgba(0,0,0,.55),0 0 0 1px rgba(20,12,28,.25),0 0 24px rgba(139,92,246,.14);
+    transform:rotate(var(--rot,0deg));transition:transform .45s ease,box-shadow .45s ease;}
+  #page-photos .pol-row .polaroid:nth-child(3n+1){--rot:-2.6deg;}
+  #page-photos .pol-row .polaroid:nth-child(3n+2){--rot:1.9deg;margin-top:16px;}
+  #page-photos .pol-row .polaroid:nth-child(3n){--rot:-1.1deg;margin-top:6px;}
+  #page-photos .polaroid:hover,#page-photos .polaroid:focus-visible{
+    transform:rotate(0deg) translateY(-8px) scale(1.035);z-index:4;outline:none;
+    box-shadow:0 38px 64px rgba(0,0,0,.88),0 14px 28px rgba(0,0,0,.6),0 0 0 1px rgba(220,225,238,.5),0 0 36px rgba(168,85,247,.4);}
+
+  /* Hangers: red pushpin / washi tape / metal clip */
+  #page-photos .polaroid.v-pin::before{content:"";position:absolute;top:-11px;left:50%;width:22px;height:22px;
+    margin-left:-11px;border-radius:50%;z-index:5;
+    background:radial-gradient(circle at 35% 30%,#ff8fa3,#e0233f 55%,#8e0f2c);
+    box-shadow:0 4px 8px rgba(0,0,0,.55),inset 0 -2px 4px rgba(0,0,0,.35);}
+  #page-photos .polaroid.v-tape::before{content:"";position:absolute;top:-13px;left:50%;width:98px;height:27px;
+    margin-left:-49px;transform:rotate(-4deg);z-index:5;opacity:.88;
+    background:repeating-linear-gradient(115deg,rgba(255,255,255,.16) 0 3px,transparent 3px 7px),linear-gradient(180deg,rgba(216,204,250,.8),rgba(167,139,250,.62));
+    box-shadow:0 3px 7px rgba(0,0,0,.35);}
+  #page-photos .polaroid.v-clip::before{content:"";position:absolute;top:-17px;left:50%;width:16px;height:31px;
+    margin-left:-8px;border-radius:4px;z-index:5;
+    background:linear-gradient(90deg,#98a1b3,#e8ecf3 45%,#868ea0);
+    box-shadow:0 4px 8px rgba(0,0,0,.5),inset 0 -8px 6px rgba(0,0,0,.25);}
+
+  /* The photograph inside the frame: vignette + grain + backdrop shadow */
+  #page-photos .pol-photo{position:relative;display:block;overflow:hidden;background:#0a0612;
+    aspect-ratio:4/4.35;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35);}
+  #page-photos .pol-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 18%;
+    filter:saturate(1.07) contrast(1.05) sepia(.12);
+    transition:filter .5s ease,transform .6s ease;}
+  #page-photos .polaroid.tall .pol-photo img{object-position:center 8%;}
+  #page-photos .pol-photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:
+      radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.38) 84%,rgba(0,0,0,.72) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+    box-shadow:inset 0 0 70px rgba(0,0,0,.75),inset 0 0 22px rgba(10,0,4,.5);}
+  /* Sepia-warm grade on hover / focus / tap */
+  #page-photos .polaroid:hover .pol-photo img,
+  #page-photos .polaroid:focus-visible .pol-photo img{
+    filter:saturate(1.12) contrast(1.06) sepia(.42) brightness(1.04);transform:scale(1.04);}
+
+  /* Handwritten caption + date stamp on the wide bottom border */
+  #page-photos .pol-cap{display:block;padding:10px 6px 15px;}
+  #page-photos .pol-hand{display:block;font-family:"Great Vibes","Pinyon Script",cursive;font-weight:400;
+    font-size:1.52rem;line-height:1.25;color:#33253f;}
+  #page-photos .pol-stamp{display:block;margin-top:3px;font-family:"Marcellus",serif;font-size:.66rem;
+    letter-spacing:.22em;text-transform:uppercase;color:#7a6a86;}
+
+  @media(max-width:560px){
+    #page-photos .pol-row{gap:36px 16px;padding:34px 10px 12px;}
+    #page-photos .polaroid{flex-basis:min(80vw,300px);}
+    #page-photos .pol-hand{font-size:1.38rem;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    #page-photos .polaroid,#page-photos .pol-photo img{transition:none;}
+    #page-photos .polaroid:hover,#page-photos .polaroid:focus-visible{transform:rotate(var(--rot,0deg));}
+    #page-photos .polaroid:hover .pol-photo img,#page-photos .polaroid:focus-visible .pol-photo img{transform:none;}
+  }
+</style>
 </head>
 <body class="gated">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -2593,75 +2687,64 @@
   <div class="wall-doodles" aria-hidden="true"><svg class="doodle t-rose" style="left:5.0%;top:3.4%;width:107px;height:107px;opacity:0.55;transform:rotate(20deg);" aria-hidden="true" focusable="false"><use href="#dd-plug"></use></svg><svg class="doodle t-rose" style="right:0.7%;top:15.4%;width:92px;height:92px;opacity:0.55;transform:rotate(25deg);" aria-hidden="true" focusable="false"><use href="#dd-vibe"></use></svg><svg class="doodle t-wine" style="left:3.7%;top:23.1%;width:125px;height:125px;opacity:0.55;transform:rotate(-5deg);" aria-hidden="true" focusable="false"><use href="#dd-kiss"></use></svg><svg class="doodle t-gold" style="left:3.9%;top:34.3%;width:125px;height:125px;opacity:0.55;transform:rotate(-15deg);" aria-hidden="true" focusable="false"><use href="#dd-dildo"></use></svg><svg class="doodle t-wine" style="right:4.4%;top:61.6%;width:121px;height:121px;opacity:0.55;transform:rotate(27deg);" aria-hidden="true" focusable="false"><use href="#dd-cuffs"></use></svg><svg class="doodle t-rose" style="right:3.9%;top:72.9%;width:113px;height:113px;opacity:0.55;transform:rotate(-27deg);" aria-hidden="true" focusable="false"><use href="#dd-blindfold"></use></svg><svg class="doodle t-rose" style="right:4.9%;top:85.4%;width:77px;height:77px;opacity:0.55;transform:rotate(25deg);" aria-hidden="true" focusable="false"><use href="#dd-rope"></use></svg><svg class="doodle t-rose" style="left:1.8%;top:96.7%;width:92px;height:92px;opacity:0.55;transform:rotate(1deg);" aria-hidden="true" focusable="false"><use href="#dd-crop"></use></svg><svg class="doodle flat" style="left:12.9%;top:7.4%;width:92px;height:92px;opacity:0.55;transform:rotate(-9deg);" aria-hidden="true" focusable="false"><use href="#df-plug"></use></svg><svg class="doodle flat" style="right:8.8%;top:18.4%;width:66px;height:66px;opacity:0.55;transform:rotate(3deg);" aria-hidden="true" focusable="false"><use href="#df-cuffs"></use></svg><svg class="doodle flat f-antique" style="left:9.2%;top:43.3%;width:89px;height:89px;opacity:0.55;transform:rotate(3deg);" aria-hidden="true" focusable="false"><use href="#df-vibe"></use></svg><svg class="doodle flat" style="right:14.0%;top:56.8%;width:69px;height:69px;opacity:0.55;transform:rotate(22deg);" aria-hidden="true" focusable="false"><use href="#df-flogger"></use></svg><svg class="doodle flat" style="left:14.0%;top:74.3%;width:62px;height:62px;opacity:0.55;transform:rotate(-21deg);" aria-hidden="true" focusable="false"><use href="#df-collar"></use></svg><svg class="doodle flat f-antique" style="right:11.3%;top:93.1%;width:87px;height:87px;opacity:0.55;transform:rotate(-5deg);" aria-hidden="true" focusable="false"><use href="#df-crop"></use></svg></div>
   
   <p class="script" style="margin:0;">stare all you want — this shameless exhibitionist lives to be watched</p>
-  <h1 id="h-photos"><span class="h-emoji" aria-hidden="true">📸</span>Photos of Autumn — The Velvet Gallery</h1>
-  <div class="badgerow"><span class="badge cyan">📸 Verified Photos</span><span class="badge">🎞️ 9 Photos · 3 Shows</span><span class="badge gold">🌑 Vignette Styled</span><span class="badge orange">🚫 Do Not Repost</span></div>
+  <h1 id="h-photos"><span class="h-emoji" aria-hidden="true">📸</span>Photos of Autumn — The Polaroid Wall</h1>
+  <div class="badgerow"><span class="badge cyan">📸 Verified Photos</span><span class="badge">🎞️ 9 Polaroids · 3 Strings</span><span class="badge gold">🌑 Vignette Styled</span><span class="badge orange">🚫 Do Not Repost</span></div>
   <div class="narrator-bar"><button type="button" class="narrator-btn" aria-pressed="false">🔊 Listen — Read This Page Aloud</button><span class="narrator-status" role="status" aria-live="polite"></span></div>
-  <p class="pop-hook">📸👀 STARE ALL YOU WANT — SHE LOVES IT 👀📸 Nine photos, three shows, one shameless exhibitionist!</p>
+  <p class="pop-hook">📸👀 STARE ALL YOU WANT — SHE LOVES IT 👀📸 Nine polaroids, pinned, taped &amp; strung up just for you!</p>
   <div class="eyecatcher ec-marquee" aria-hidden="true"><div class="ec-marquee-track"><span>STARE ✦</span><span>ZOOM ✦</span><span>DROOL ✦</span><span>REPEAT ✦</span><span>SHE LOVES IT ✦</span><span>STARE ✦</span><span>ZOOM ✦</span><span>DROOL ✦</span><span>REPEAT ✦</span><span>SHE LOVES IT ✦</span></div></div>
-  <p class="lede">Welcome to the velvet gallery — <strong>Nine photos, three different shows, zero repeats.</strong> Every frame keeps Autumn&rsquo;s signature vignette and deep shadow backdrop, presented like prints on black velvet in a private viewing room, exactly where she belongs. Tap any photo in any act to see it full-size. A note on how to enjoy this page: slowly. These are not thumbnails to be strip-mined on your lunch break — they are a show, sequenced in three acts the way Autumn sequences everything, with a build, a tease and a finale. Give Act I your full screen, let the reel in Act II set its own pace before you grab it, and save the vault in Act III for when you have time to fan the whole deck. Your future self, three favourites deep and deciding which one to mention when you finally write to her, thanks you.</p>
-  <p class="dirty-line">📸 <strong>Gallery-grade presentation. Shameless little show-off energy.</strong> Every frame is lit, framed and sequenced like an exhibition — because the woman in them is an exhibitionist skank who dressed up, posed hard and wants you looking until you are hard too.</p>
+  <p class="lede">Welcome to the polaroid wall — <strong>Nine photos, three strings, zero repeats.</strong> Every print keeps Autumn&rsquo;s signature vignette and deep shadow backdrop, developed as cream-bordered polaroids and pinned, taped and clipped to the wall of her darkroom, exactly where she belongs. Hover or tap a print and it warms up sepia, like film under a safelight. Tap any polaroid to see it full-size. A note on how to enjoy this wall: slowly. These are not thumbnails to be strip-mined on your lunch break — they are fresh prints still drying on the line, strung in three rows the way Autumn sequences everything, with a build, a tease and a finale. Start with the featured film strip, let the middle string sway, and save the last string for when you have time to study every print. Your future self, three favourites deep and deciding which one to mention when you finally write to her, thanks you.</p>
+  <p class="dirty-line">📸 <strong>Darkroom presentation. Shameless little show-off energy.</strong> Every print is shot, framed and hung up like an exhibition — because the woman in them is an exhibitionist skank who dressed up, posed hard and wants you looking until you are hard too.</p>
 
   <div class="act-head act-cyan">
-    <p class="act-kicker">Act I &middot; Photos 1&ndash;3</p>
-    <h2>The Spotlight <span class="accent">Cinema</span></h2>
-    <p>One star, one huge screen. Big cinematic slides that fade like a private premiere — sit back, or take control with the arrows.</p>
+    <p class="act-kicker">String One &middot; Photos 1&ndash;3 &middot; The Featured Strip</p>
+    <h2>Fresh Off the <span class="accent">Reel</span></h2>
+    <p>The headliners, framed in a strip of film — sprocket holes and all. Three polaroids clipped to the first string, still warm from the camera.</p>
   </div>
-  <div class="hero-carousel" id="heroCarousel">
-    <div class="pv-perf" aria-hidden="true"></div>
-    <div class="hero-stage" id="heroStage"></div>
-    <div class="pv-perf" aria-hidden="true"></div>
-    <button type="button" class="car-btn prev" id="heroPrev" aria-label="Previous spotlight photo">&#8249;</button>
-    <button type="button" class="car-btn next" id="heroNext" aria-label="Next spotlight photo">&#8250;</button>
-    <div class="hero-bar"><span id="heroCounter">1 / 3</span><div class="hero-progress"><i id="heroProgress"></i></div></div>
-    <div class="hero-dots" id="heroDots" role="tablist" aria-label="Spotlight photos"></div>
+  <div class="vf-featured" id="vfFeatured">
+    <div class="vf-sprockets" aria-hidden="true"></div>
+    <div class="pol-row" id="polRow1"></div>
+    <div class="vf-sprockets" aria-hidden="true"></div>
   </div>
 
   <div class="interlude">
-    <p class="script">intermission — catch your breath</p>
-    <p>Three frames in, and if Autumn has done her job — she has — you are no longer browsing, you are lingering. That is the entire philosophy of her spotlight cinema: one photograph at a time, large enough to fall into, lit like the main event she insists on being. Notice what the vignette does here. The darkened edges are not decoration; they are direction, pulling your eye to the centre of the frame the way a spotlight pulls a theatre audience to a single performer. And notice what the shadow does: every image sits in a deep, soft drop of darkness, as if each photograph were a physical print laid on black velvet in a private viewing room. Autumn chose this treatment for every photograph she shows here because she thinks looking should feel like an occasion. Take the occasion seriously. The reel is about to start moving, and it does not wait for anyone.</p>
+    <p class="script">intermission — fresh prints drying</p>
+    <p>Three prints in, and if Autumn has done her job — she has — you are no longer browsing, you are lingering. That is the entire philosophy of her polaroid wall: one photograph at a time, close enough to fall into, hung like the main event she insists on being. Notice what the vignette does here. The darkened edges are not decoration; they are direction, pulling your eye to the centre of the frame the way a spotlight pulls a theatre audience to a single performer. And notice what the shadow does: every print sits in a deep, soft drop of darkness, as if it were still drying on the darkroom line in a private viewing room. Autumn chose this treatment for every photograph she shows here because she thinks looking should feel like an occasion. Take the occasion seriously. The next string is already swaying, and it does not wait for anyone.</p>
   </div>
 
   <div class="act-head act-magenta">
-    <p class="act-kicker">Act II &middot; Photos 4&ndash;6</p>
-    <h2>The Endless <span class="accent">Reel</span></h2>
-    <p>A slowly drifting filmstrip that never stops tempting you — it drifts on its own, pauses when you touch it, and begs you to swipe through the whole reel.</p>
+    <p class="act-kicker">String Two &middot; Photos 4&ndash;6 &middot; The Clothesline</p>
+    <h2>Strung Up &amp; <span class="accent">Still Warm</span></h2>
+    <p>Three more prints clipped to the darkroom line, swaying at crooked little angles — the way fresh polaroids do while they dry.</p>
   </div>
-  <div class="film-wrap" id="filmWrap">
-    <div class="film-perf" aria-hidden="true"></div>
-    <div class="film-track" id="filmTrack"></div>
-    <div class="film-perf" aria-hidden="true"></div>
-    <p class="film-hint">Auto-drifting &middot; hover or touch to pause &middot; tap any frame for full-size</p>
+  <div class="vf-line-wrap">
+    <div class="pol-row" id="polRow2"></div>
+    <p class="film-hint">Pinned, taped &amp; clipped &middot; hover for the sepia warmth &middot; tap any print for full-size</p>
   </div>
 
   <div class="interlude">
-    <p class="script">still hungry? the vault is open</p>
-    <p>Three frames drifted past on the reel — did you catch yourself reaching to slow it down? That little ache of almost-missing her is deliberate, and it is the oldest trick in her book: desire grows in the gap between glimpses. The filmstrip format suits Autumn because she photographs the way she teases, in sequence — a look, a turn, a hemline deciding something. Watching the reel end-to-end is the closest this page comes to her walking past you slowly, again and again, pretending not to notice you watching. Now the format changes one last time. The vault ahead deals her remaining three photographs like a deck of cards in three-dimensional space, and this time your hands are on the deck. Fan slowly. The centre card is always tonight&rsquo;s headliner, and regulars swear the deck knows which one you came for.</p>
-    <p>A practical word before you dive in, because beauty should never cost you the picture: every photograph in all three acts opens full-size with a single tap or click, and the Escape key or the close button returns you to exactly where you were. On a phone, the coverflow responds to its arrow buttons and the filmstrip to a simple swipe — nothing on this page requires a mouse, a manual, or patience with technology. Autumn&rsquo;s only request is the one printed under the vault: look as long as you like, screenshot nothing, share nothing. These images are hers, lent to your eyes for as long as you stay on this page. Stay a while.</p>
+    <p class="script">still hungry? one more string</p>
+    <p>Three prints swayed past on the line — did you catch yourself reaching to hold one still? That little ache of almost-missing her is deliberate, and it is the oldest trick in her book: desire grows in the gap between glimpses. The polaroid format suits Autumn because she photographs the way she teases, in sequence — a look, a turn, a hemline deciding something. Walking the wall end-to-end is the closest this page comes to her walking past you slowly, again and again, pretending not to notice you watching. Now the wall changes one last time. The last string ahead holds her remaining three photographs, pinned and taped up crooked like the favourites over a desk — and this time your eyes do the wandering. Linger slowly. The middle print is always tonight&rsquo;s headliner, and regulars swear the wall knows which one you came for.</p>
+    <p>A practical word before you dive in, because beauty should never cost you the picture: every photograph on all three strings opens full-size with a single tap or click, and the Escape key or the close button returns you to exactly where you were. On a phone, every polaroid is a simple tap — nothing on this page requires a mouse, a manual, or patience with technology. Autumn&rsquo;s only request is the one printed under the last string: look as long as you like, screenshot nothing, share nothing. These images are hers, lent to your eyes for as long as you stay on this page. Stay a while.</p>
   </div>
 
   <div class="act-head act-orange">
-    <p class="act-kicker">Act III &middot; Photos 7&ndash;9</p>
-    <h2>The Coverflow <span class="accent">Vault</span></h2>
-    <p>Her most stacked deck — fan through the cards in 3D. The centre card is tonight&rsquo;s headliner; flip the deck until you find your favourite.</p>
+    <p class="act-kicker">String Three &middot; Photos 7&ndash;9 &middot; The Favourites</p>
+    <h2>Pinned, Taped &amp; <span class="accent">Tempting</span></h2>
+    <p>The favourites string — the prints that never come down. Crooked, warm and kept at eye level, exactly where she wants them.</p>
   </div>
-  <div class="cover-wrap" id="coverWrap">
-    <div class="cover-stage" id="coverStage"></div>
-    <div class="cover-controls">
-      <button type="button" class="car-btn small-btn" id="coverPrev" aria-label="Previous coverflow photo">&#8249;</button>
-      <span id="coverCounter">1 / 3</span>
-      <button type="button" class="car-btn small-btn" id="coverNext" aria-label="Next coverflow photo">&#8250;</button>
-    </div>
-    <p class="pv-cover-cap" id="coverCap" aria-live="polite"></p>
+  <div class="vf-line-wrap">
+    <div class="pol-row" id="polRow3"></div>
+    <p class="film-hint">The wall keeps growing &middot; tap any print for full-size</p>
   </div>
 
   <div class="interlude">
     <p class="script">the show ends — she doesn't</p>
-    <p>Nine photographs, three formats, one woman — and if you have arrived at the bottom of this page still wanting more, Autumn would like you to know that the feeling is mutual and entirely by design. A gallery, for her, is never a substitute for the real thing; it is an introduction with intent. The photographs show you her face, her body, her wardrobe and her moods. They cannot show you her voice dropping into Domme register, her laugh mid-conversation, or the way a room changes temperature when she decides you have waited long enough. For that, there is the rest of this website — the rates are honest, the screening is quick, and the woman in every one of these frames answers her own email. When you write, tell her which act was your favourite. She keeps score, and she rewards the observant.</p>
-    <p>A word about honesty in these photographs, because Autumn insists on it: what you see here is her — her body, her wardrobe, her rooms — presented with flattering light and her signature vignette, never with the kind of heavy reshaping that turns a gallery into fiction. She would rather you arrive pleasantly surprised than carefully misled, and regulars confirm that the woman who opens the door is unmistakably the woman in these frames, only warmer, funnier and considerably more three-dimensional. If a particular photograph shapes what you request when you book — an outfit, a mood, a Domme look from the vault — mention it by its act and number, and she will do her best to honour the reference.</p>
+    <p>Nine polaroids, three strings, one woman — and if you have arrived at the bottom of this page still wanting more, Autumn would like you to know that the feeling is mutual and entirely by design. A gallery, for her, is never a substitute for the real thing; it is an introduction with intent. The photographs show you her face, her body, her wardrobe and her moods. They cannot show you her voice dropping into Domme register, her laugh mid-conversation, or the way a room changes temperature when she decides you have waited long enough. For that, there is the rest of this website — the rates are honest, the screening is quick, and the woman in every one of these frames answers her own email. When you write, tell her which string was your favourite. She keeps score, and she rewards the observant.</p>
+    <p>A word about honesty in these photographs, because Autumn insists on it: what you see here is her — her body, her wardrobe, her rooms — presented with flattering light and her signature vignette, never with the kind of heavy reshaping that turns a gallery into fiction. She would rather you arrive pleasantly surprised than carefully misled, and regulars confirm that the woman who opens the door is unmistakably the woman in these frames, only warmer, funnier and considerably more three-dimensional. If a particular photograph shapes what you request when you book — an outfit, a mood, a Domme look from the last string — mention it by its string and number, and she will do her best to honour the reference.</p>
   </div>
-  <p class="small" style="margin-top:22px;">All 9 photos appear exactly once across the three acts above. Photos are Autumn&rsquo;s property. Do not save, repost or share them anywhere without her written permission.</p>
+  <p class="small" style="margin-top:22px;">All 9 photos appear exactly once across the three strings above — and the wall has room for more prints as Autumn shoots them. Photos are Autumn&rsquo;s property. Do not save, repost or share them anywhere without her written permission.</p>
   <p class="book-line">📱 Ready when you are — text Autumn to book: <a href="sms:+18166019883">+1 816-601-9883</a></p>
-  <div class="slut-closer"><p class="kicker">Seen enough? Never.</p><p>Nine frames was the tease. The real show is live, warm and considerably less dressed. Tell her which act got you hardest when you write.</p><a class="btn" href="#worn" data-nav="worn">Shop Worn Items</a> <a class="text-btn small" href="sms:+18166019883">💬 Text Autumn Now: +1 816-601-9883</a></div>
+  <div class="slut-closer"><p class="kicker">Seen enough? Never.</p><p>Nine prints was the tease. The real show is live, warm and considerably less dressed. Tell her which string got you hardest when you write.</p><a class="btn" href="#worn" data-nav="worn">Shop Worn Items</a> <a class="text-btn small" href="sms:+18166019883">💬 Text Autumn Now: +1 816-601-9883</a></div>
 </section>
 
 <!-- ================= WORN ITEMS ================= -->
@@ -3424,122 +3507,50 @@ function photoSrc(i){
   }
 })();
 var PHOTO_ALTS = {
-  1:"Autumn Fetish — tall hero portrait photograph (photo 1 of 9) of Kansas City companion Autumn, Act I spotlight cinema, with signature vignette filter and shadow backdrop",
-  2:"Autumn Fetish — portrait photograph (photo 2 of 9) of Kansas City companion Autumn, Act I spotlight cinema, soft light, with vignette filter and shadow backdrop",
-  3:"Autumn Fetish — portrait photograph (photo 3 of 9), Act I spotlight cinema finale, with vignette filter and shadow backdrop",
-  4:"Autumn Fetish — portrait photograph (photo 4 of 9), Act II peep reel filmstrip frame, with vignette filter and shadow backdrop",
-  5:"Autumn Fetish — portrait photograph (photo 5 of 9), Act II peep reel filmstrip frame, with vignette filter and shadow backdrop",
-  6:"Autumn Fetish — portrait photograph (photo 6 of 9), Act II peep reel filmstrip finale, with vignette filter and shadow backdrop",
-  7:"Autumn Fetish — portrait photograph (photo 7 of 9), Act III coverflow vault card, in-charge mood, with vignette filter and shadow backdrop",
-  8:"Autumn Fetish — tall portrait photograph (photo 8 of 9), Act III coverflow vault card, with vignette filter and shadow backdrop",
-  9:"Autumn Fetish — portrait photograph (photo 9 of 9), Act III coverflow vault finale card, with vignette filter and shadow backdrop"
+  1:"Autumn Fetish — tall hero portrait photograph (photo 1 of 9) of Kansas City companion Autumn, String One polaroid wall print, with signature vignette filter and shadow backdrop",
+  2:"Autumn Fetish — portrait photograph (photo 2 of 9) of Kansas City companion Autumn, String One polaroid wall print, soft light, with vignette filter and shadow backdrop",
+  3:"Autumn Fetish — portrait photograph (photo 3 of 9), String One polaroid wall finale print, with vignette filter and shadow backdrop",
+  4:"Autumn Fetish — portrait photograph (photo 4 of 9), String Two polaroid wall print, with vignette filter and shadow backdrop",
+  5:"Autumn Fetish — portrait photograph (photo 5 of 9), String Two polaroid wall print, with vignette filter and shadow backdrop",
+  6:"Autumn Fetish — portrait photograph (photo 6 of 9), String Two polaroid wall finale print, with vignette filter and shadow backdrop",
+  7:"Autumn Fetish — portrait photograph (photo 7 of 9), String Three polaroid wall print, in-charge mood, with vignette filter and shadow backdrop",
+  8:"Autumn Fetish — tall portrait photograph (photo 8 of 9), String Three polaroid wall print, with vignette filter and shadow backdrop",
+  9:"Autumn Fetish — portrait photograph (photo 9 of 9), String Three polaroid wall finale print, with vignette filter and shadow backdrop"
 };
-function vigFigure(i, extraClass, caption){
-  return '<figure class="vig '+extraClass+'" data-full="'+photoSrc(i)+'" tabindex="0" role="button" aria-label="View photo '+i+' of Autumn Fetish full size">'
-    + '<img src="'+photoSrc(i)+'" alt="'+PHOTO_ALTS[i]+'" loading="lazy" decoding="async" />'
-    + (caption ? '<figcaption>'+caption+'</figcaption>' : '') + '</figure>';
+function polaroidFigure(i, variant){
+  var CAPS = ["The headliner \u2014 all eyes on Autumn","Soft light, filthy mind","She knows you're watching",
+    "Caught mid-tease","The reel never blinks","One more frame, darling",
+    "She runs this room","Tall, dark and tempted","The finale \u2014 for now"];
+  var PORTRAIT = {1:true, 2:true, 8:true};
+  return '<figure class="polaroid v-'+variant+(PORTRAIT[i]?" tall":"")+'" data-full="'+photoSrc(i)+'" tabindex="0" role="button" aria-label="View photo '+i+' of Autumn Fetish full size">'
+    + '<span class="pol-photo"><img src="'+photoSrc(i)+'" alt="'+PHOTO_ALTS[i]+'" loading="lazy" decoding="async" /></span>'
+    + '<figcaption class="pol-cap"><span class="pol-hand">Photo '+i+' \u2014 '+CAPS[i-1]+'</span>'
+    + '<span class="pol-stamp">KC \u2014 2026 \u00b7 N\u00ba '+i+'</span></figcaption></figure>';
 }
-/* Act I — Cinematic hero carousel: photos 1-3 */
+/* ============ Photos page — the Polaroid Wall: 9 prints on 3 strings ============
+   String One (photos 1-3) hangs inside the featured film strip; Strings Two
+   (4-6) and Three (7-9) are clothesline rows. To add photos later, extend the
+   loop range and drop a matching <div class="pol-row"> string into the page —
+   each new print is built by polaroidFigure() with the next hanger in cycle. */
 (function(){
-  var stage=document.getElementById("heroStage"), dots=document.getElementById("heroDots");
-  if(!stage) return;
-  var caps=["The headliner — all eyes on Autumn","Soft light, filthy mind","She knows you're watching"];
-  /* Photos 1 (400x1191) and 2 (480x815) are tall portraits: bake the "tall"
-     treatment into their slides at build time (whole frame via contain over
-     a blurred fill) instead of relying on a later class add, so photo 1 can
-     never be centre-cropped by object-fit:cover again. */
-  var PORTRAIT={1:true,2:true};
-  var html="", dhtml="";
-  for(var i=1;i<=3;i++){ html+=vigFigure(i,"hero-slide"+(PORTRAIT[i]?" tall":"")+(i===1?" on":""),"Photo "+i+" — "+caps[i-1]); dhtml+='<button type="button" class="'+(i===1?"on":"")+'" data-hero="'+(i-1)+'" aria-label="Go to spotlight photo '+i+'"></button>'; }
-  stage.innerHTML=html; dots.innerHTML=dhtml;
-  var builtSlides=stage.querySelectorAll(".hero-slide");
-  for(var t=0;t<builtSlides.length;t++){ if(builtSlides[t].classList.contains("tall")) builtSlides[t].style.setProperty("--slide-bg","url(\""+photoSrc(t+1)+"\")"); }
-  var idx=0, slides=stage.querySelectorAll(".hero-slide"), timer=null;
-  function go(n){
-    idx=(n+3)%3;
-    for(var k=0;k<slides.length;k++) slides[k].classList.toggle("on",k===idx);
-    var bs=dots.querySelectorAll("button"); for(var j=0;j<bs.length;j++) bs[j].classList.toggle("on",j===idx);
-    document.getElementById("heroCounter").textContent=(idx+1)+" / 3";
-    document.getElementById("heroProgress").style.width=((idx+1)/3*100)+"%";
+  var rows = [document.getElementById("polRow1"), document.getElementById("polRow2"), document.getElementById("polRow3")];
+  if (!rows[0] || !rows[1] || !rows[2]) return;
+  var variants = ["pin","tape","clip"];
+  var html = ["","",""];
+  for (var i=1;i<=9;i++){
+    var r = i<=3 ? 0 : (i<=6 ? 1 : 2);
+    html[r] += polaroidFigure(i, variants[(i-1)%3]);
   }
-  function auto(){ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; clearInterval(timer); timer=setInterval(function(){go(idx+1);},4200); }
-  document.getElementById("heroNext").addEventListener("click",function(){go(idx+1);auto();});
-  document.getElementById("heroPrev").addEventListener("click",function(){go(idx-1);auto();});
-  dots.addEventListener("click",function(e){var b=e.target.closest("[data-hero]"); if(b){go(parseInt(b.getAttribute("data-hero"),10)); auto();}});
-  var wrap=document.getElementById("heroCarousel");
-  wrap.addEventListener("mouseenter",function(){clearInterval(timer);});
-  wrap.addEventListener("mouseleave",auto);
-  go(0); auto();
-})();
-/* Act II — Auto-drifting filmstrip: photos 4-6 */
-(function(){
-  var track=document.getElementById("filmTrack"); if(!track) return;
-  var fcaps=["Caught mid-tease","The reel never blinks","One more frame, darling"];
-  var html=""; for(var i=4;i<=6;i++) html+=vigFigure(i,"","Photo "+i+" — "+fcaps[i-4]);
-  track.innerHTML=html;
-  var paused=false, raf=null;
-  track.addEventListener("pointerenter",function(){paused=true;});
-  track.addEventListener("pointerleave",function(){paused=false;});
-  track.addEventListener("touchstart",function(){paused=true;},{passive:true});
-  function drift(){
-    if(!paused && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-      track.scrollLeft+=0.7;
-      if(track.scrollLeft>=track.scrollWidth-track.clientWidth-2) track.scrollLeft=0;
-    }
-    raf=requestAnimationFrame(drift);
-  }
-  drift();
-})();
-/* Act III — Coverflow vault: photos 7-9 */
-(function(){
-  var stage=document.getElementById("coverStage"); if(!stage) return;
-  var ccaps=["She runs this room","Tall, dark and tempted","The finale — for now"];
-  var total=3, html="";
-  for(var n=0;n<total;n++) html+=vigFigure(7+n,"cover-card","Photo "+(7+n)+" — "+ccaps[n]);
-  stage.innerHTML=html;
-  var cards=stage.querySelectorAll(".cover-card"), idx=0;
-  function layout(){
-    for(var k=0;k<cards.length;k++){
-      var d=k-idx, ad=Math.abs(d), el=cards[k];
-      el.classList.toggle("is-center", k===idx);
-      if(ad>3){ el.style.opacity="0"; el.style.pointerEvents="none"; el.style.transform="translate(-50%,-50%) translateX("+(d*70)+"px) scale(.6)"; el.style.zIndex="0"; }
-      else{
-        el.style.opacity=ad===3?"0.35":"1"; el.style.pointerEvents="auto"; el.style.zIndex=String(20-ad);
-        el.style.transform="translate(-50%,-50%) translateX("+(d*175)+"px) translateZ("+(-ad*130)+"px) rotateY("+(-d*32)+"deg) scale("+(1-ad*0.13)+")";
-      }
-    }
-    document.getElementById("coverCounter").textContent=(idx+1)+" / "+total+" — Photo "+(7+idx);
-    var cc=document.getElementById("coverCap");
-    if (cc) cc.textContent="Photo "+(7+idx)+" — "+ccaps[idx];
-  }
-  function go(n){ idx=(n+total)%total; layout(); }
-  document.getElementById("coverNext").addEventListener("click",function(){go(idx+1);});
-  document.getElementById("coverPrev").addEventListener("click",function(){go(idx-1);});
-  stage.addEventListener("click",function(e){
-    var f=e.target.closest(".cover-card"); if(!f) return;
-    var pos=Array.prototype.indexOf.call(cards,f);
-    if(pos!==idx){ e.stopPropagation(); go(pos); }
-  },true);
-  layout();
+  for (var k=0;k<3;k++) rows[k].innerHTML = html[k];
 })();
 
-/* ============ Photos page — Velvet Darkroom choreography ============ */
+/* ============ Photos page — Polaroid Wall reveal ============ */
 (function(){
   var page=document.getElementById("page-photos"); if(!page) return;
   var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  /* Cinematic tilt on the premiere stage (fine pointers only, never touch) */
-  var stage=document.getElementById("heroStage"), car=document.getElementById("heroCarousel");
-  if (car && stage && !reduce && window.matchMedia("(pointer: fine)").matches){
-    car.addEventListener("mousemove",function(e){
-      var r=car.getBoundingClientRect();
-      var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-      stage.style.transform="rotateY("+(x*3.2)+"deg) rotateX("+(-y*2.4)+"deg)";
-    });
-    car.addEventListener("mouseleave",function(){ stage.style.transform=""; });
-  }
-  /* Gentle scroll reveal for the acts (class added here, so no-JS stays visible) */
+  /* Gentle scroll reveal for the strings (class added here, so no-JS stays visible) */
   if (!reduce && "IntersectionObserver" in window){
-    var els=page.querySelectorAll(".act-head,.hero-carousel,.film-wrap,.cover-wrap,.interlude");
+    var els=page.querySelectorAll(".act-head,.vf-featured,.vf-line-wrap,.interlude");
     for (var i=0;i<els.length;i++) els[i].classList.add("pv-rise");
     var io=new IntersectionObserver(function(entries){
       for (var j=0;j<entries.length;j++){
@@ -3562,7 +3573,7 @@ var PAGE_SEO = {
   kama:{t:"Kama Sutra — All 50 Positions | Autumn Fetish Guide",d:"All 50 Kama Sutra positions described and grouped into five chapters, from face-to-face classics to standing embraces, with Autumn as your guide."},
   etiquette:{t:"Companion Etiquette Guide | Autumn Fetish Rules",d:"Autumn Fetish etiquette: booking, communication, session and aftercare rules, the 20% cancellation fee, and how to become a favourite regular client."},
   content:{t:"Custom Content by Autumn | Photos, Videos & Audio",d:"Order custom content from Autumn Fetish: personalised photo sets, videos, voice notes and sexting sessions made only for you and delivered discreetly."},
-  photos:{t:"Photos of Autumn | Gallery, Filmstrip & Coverflow",d:"Nine photos of Autumn Fetish in three shows: a cinematic spotlight carousel, an auto-drifting filmstrip and a 3D coverflow vault. Vignette styled, 18+."},
+  photos:{t:"Photos of Autumn | The Polaroid Wall",d:"Nine polaroid-style photos of Autumn Fetish pinned, taped and clipped on a vintage film wall — a featured film strip and two clothesline strings, full-size lightbox. Vignette styled, 18+."},
   worn:{t:"Worn Panties & Apparel for Sale | Autumn Fetish",d:"Buy genuinely worn panties, stockings, lingerie and used toys from Autumn Fetish. Worn to order, vacuum-sealed and shipped in plain discreet packaging."},
   cam:{t:"Live Cam Shows & Phone Sex | Autumn Fetish Rates",d:"Live cam shows, phone sex, sexting sessions & virtual GFE with Autumn Fetish — private show menu, Domme sessions, rates from $40. Prepaid & never recorded."},
   massage:{t:"Sensual Massage — Nuru, Tantric, Lingam & Yoni | Autumn Fetish",d:"Sensual massage with Autumn Fetish: Nuru body-to-body, slow Tantric, Lingam for him & Yoni for her. Rates vary — text for current rates."},
